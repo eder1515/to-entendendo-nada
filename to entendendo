@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tô Entendendo Nada</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1079369739825979');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1079369739825979&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #080810;
+  --surface: #0f0f1a;
+  --card: #13131f;
+  --border: #1e1e30;
+  --neon: #7C3AED;
+  --neon2: #EC4899;
+  --green: #10B981;
+  --yellow: #FBBF24;
+  --text: #F1F5F9;
+  --muted: #64748B;
+  --sub: #94A3B8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* GLOW */
+.glow-purple { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+.glow-pink { position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(236,72,153,0.1) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(8,8,16,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-btn {
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 99px;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  overflow: hidden;
+}
+
+.hero .glow-purple { top: -100px; left: -100px; }
+.hero .glow-pink { top: 200px; right: -100px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(124,58,237,0.1);
+  border: 1px solid rgba(124,58,237,0.4);
+  color: #A78BFA;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 99px;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #7C3AED;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 1.0;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 .linha1 { color: var(--text); display: block; }
+.hero h1 .linha2 {
+  display: block;
+  background: linear-gradient(135deg, #7C3AED 0%, #EC4899 50%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--sub);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 18px 48px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 40px rgba(124,58,237,0.4);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 60px rgba(124,58,237,0.6);
+}
+
+.hero-garantia {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* CHAT MOCKUP */
+.chat-container {
+  position: relative;
+  z-index: 1;
+  margin-top: 64px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.chat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.chat-header {
+  background: var(--surface);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.chat-nome { font-size: 14px; font-weight: 700; }
+.chat-status { font-size: 11px; color: var(--green); }
+
+.chat-msgs { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+.msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.msg-deles {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  color: var(--text);
+}
+
+.msg-voce {
+  background: linear-gradient(135deg, #7C3AED, #6D28D9);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  color: white;
+}
+
+.msg-tempo { font-size: 10px; color: var(--muted); margin-top: 4px; }
+.msg-voce .msg-tempo { text-align: right; }
+
+/* SEÇÃO TÍTULO */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7C3AED;
+  margin-bottom: 16px;
+}
+
+/* PROBLEMA */
+.problema {
+  padding: 100px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.problema-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.problema-texto h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.problema-texto h2 span {
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.problema-texto p {
+  font-size: 16px;
+  color: var(--sub);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.problema-cards { display: flex; flex-direction: column; gap: 12px; }
+
+.prob-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.2s;
+}
+
+.prob-card:hover { border-color: rgba(124,58,237,0.4); }
+
+.prob-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.prob-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.prob-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* SOLUÇÃO */
+.solucao {
+  padding: 100px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.solucao-inner { max-width: 900px; margin: 0 auto; }
+
+.solucao-header { text-align: center; margin-bottom: 64px; }
+
+.solucao-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.solucao-header h2 span {
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.solucao-header p { font-size: 17px; color: var(--sub); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+.modulos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.modulo {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.modulo:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124,58,237,0.4);
+}
+
+.modulo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.modulo:hover::before { opacity: 1; }
+
+.modulo-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #7C3AED;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.modulo h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.modulo p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* PARA QUEM */
+.para-quem {
+  padding: 100px 24px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.para-quem-header { text-align: center; margin-bottom: 48px; }
+
+.para-quem-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.para-quem-header p { color: var(--sub); font-size: 16px; }
+
+.checks { display: flex; flex-direction: column; gap: 12px; }
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  transition: border-color 0.2s;
+}
+
+.check-item:hover { border-color: rgba(16,185,129,0.4); }
+
+.check-dot {
+  width: 24px;
+  height: 24px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--green);
+}
+
+.check-item p { font-size: 15px; color: var(--sub); line-height: 1.6; }
+.check-item p strong { color: var(--text); }
+
+/* BONUS */
+.bonus {
+  padding: 100px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.bonus-inner { max-width: 900px; margin: 0 auto; }
+
+.bonus-header { text-align: center; margin-bottom: 64px; }
+
+.bonus-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.bonus-header p { color: var(--sub); font-size: 16px; }
+
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.bonus-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.bonus-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(251,191,36,0.3);
+}
+
+.bonus-emoji { font-size: 32px; margin-bottom: 16px; display: block; }
+.bonus-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.bonus-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* DEPOIMENTOS */
+.depoimentos { padding: 100px 24px; max-width: 900px; margin: 0 auto; }
+
+.depo-header { text-align: center; margin-bottom: 48px; }
+
+.depo-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.depo-header p { color: var(--sub); font-size: 16px; }
+
+.depo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.depo-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.depo-stars { color: var(--yellow); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+
+.depo-texto {
+  font-size: 15px;
+  color: var(--sub);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.depo-autor { display: flex; align-items: center; gap: 12px; }
+
+.depo-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.depo-nome { font-size: 14px; font-weight: 700; }
+.depo-info { font-size: 12px; color: var(--muted); }
+
+.depo-placeholder { border: 1px dashed rgba(124,58,237,0.3); }
+.depo-placeholder .depo-texto { color: #334155; font-style: normal; font-size: 13px; }
+
+/* OFERTA */
+.oferta {
+  padding: 100px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.oferta-inner { max-width: 600px; margin: 0 auto; }
+
+.oferta-header { text-align: center; margin-bottom: 48px; }
+
+.oferta-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.oferta-header p { color: var(--sub); font-size: 16px; }
+
+.oferta-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.oferta-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(135deg, #7C3AED, #EC4899, #FBBF24);
+}
+
+.oferta-tag {
+  display: inline-block;
+  background: rgba(124,58,237,0.1);
+  border: 1px solid rgba(124,58,237,0.3);
+  color: #A78BFA;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 20px;
+}
+
+.oferta-titulo {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 32px;
+  line-height: 1.3;
+}
+
+.oferta-itens { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+
+.oferta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.oferta-check {
+  width: 20px;
+  height: 20px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.oferta-preco-bloco { text-align: center; margin-bottom: 32px; }
+
+.oferta-de {
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+
+.oferta-preco {
+  font-family: 'Syne', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.oferta-info { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.oferta-btn {
+  display: block;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 18px;
+  border-radius: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 0 40px rgba(124,58,237,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.oferta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 60px rgba(124,58,237,0.5);
+}
+
+.oferta-seguro {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* GARANTIA */
+.garantia { padding: 100px 24px; max-width: 600px; margin: 0 auto; text-align: center; }
+
+.garantia-icon {
+  width: 80px;
+  height: 80px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 32px;
+}
+
+.garantia h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.garantia p { font-size: 16px; color: var(--sub); line-height: 1.8; }
+
+/* FAQ */
+.faq { padding: 100px 24px; max-width: 680px; margin: 0 auto; }
+
+.faq-header { text-align: center; margin-bottom: 48px; }
+
+.faq-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.faq-item h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.faq-item p { font-size: 15px; color: var(--sub); line-height: 1.7; }
+
+/* CTA FINAL */
+.cta-final {
+  padding: 120px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final .glow-purple { top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; }
+
+.cta-final h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-final h2 span {
+  background: linear-gradient(135deg, #7C3AED, #EC4899, #FBBF24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cta-final p {
+  font-size: 18px;
+  color: var(--sub);
+  max-width: 480px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-final .btn-primary { position: relative; z-index: 1; font-size: 18px; padding: 20px 64px; }
+
+.cta-final-garantia {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* BARRA URGÊNCIA */
+.urgencia-bar {
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 200;
+}
+
+.urgencia-bar span { opacity: 0.8; font-weight: 400; margin-left: 8px; }
+
+/* ANCORAS DE VALOR */
+.ancoras {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.ancora-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ancora-icon { font-size: 16px; }
+
+/* CONTADOR */
+.contador-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.contador-label { font-size: 13px; color: var(--muted); }
+
+.contador {
+  display: flex;
+  gap: 8px;
+}
+
+.contador-bloco {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-align: center;
+  min-width: 56px;
+}
+
+.contador-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  display: block;
+}
+
+.contador-unit {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .problema-grid { grid-template-columns: 1fr; }
+  .modulos { grid-template-columns: 1fr; }
+  nav { padding: 12px 20px; }
+  .oferta-box { padding: 32px 24px; }
+  .oferta-preco { font-size: 56px; }
+  .ancoras { gap: 16px; }
+  .contador-wrapper { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BARRA URGÊNCIA -->
+<div class="urgencia-bar">
+  🔥 Oferta de lançamento — R$ 27 apenas nas primeiras horas <span>· Preço sobe em breve</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tô Entendendo Nada</div>
+  <a href="https://pay.kiwify.com.br/6zQHJ8X" class="nav-btn" onclick="fbq('track','InitiateCheckout',{value:27,currency:'BRL'})">Quero Acesso — R$ 27</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow-purple"></div>
+  <div class="glow-pink"></div>
+
+  <div class="hero-badge">Guia digital · acesso imediato</div>
+
+  <h1>
+    <span class="linha1">Eles falam outro</span>
+    <span class="linha2">idioma.</span>
+  </h1>
+
+  <p class="hero-sub">Gírias, memes, códigos do WhatsApp e TikTok — tudo faz sentido. Você só ainda não foi traduzido.</p>
+
+  <div class="hero-ctas">
+    <a href="https://pay.kiwify.com.br/6zQHJ8X" class="btn-primary" onclick="fbq('track','InitiateCheckout',{value:27,currency:'BRL'})">Quero parar de fingir que entendi — R$ 27 →</a>
+    <span class="hero-garantia">🔒 Garantia de 7 dias. Risco zero.</span>
+  </div>
+
+  <div class="ancoras">
+    <div class="ancora-item"><span class="ancora-icon">☕</span>Menos que um café por semana</div>
+    <div class="ancora-item"><span class="ancora-icon">📚</span>Menos que uma hora de aula particular</div>
+    <div class="ancora-item"><span class="ancora-icon">⚡</span>Acesso em menos de 2 minutos</div>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-box">
+      <div class="chat-header">
+        <div class="chat-avatar">👦</div>
+        <div>
+          <div class="chat-nome">Enzo</div>
+          <div class="chat-status">● online</div>
+        </div>
+      </div>
+      <div class="chat-msgs">
+        <div>
+          <div class="msg msg-deles">"slc mano, q lek foi isso kkkk 💀"</div>
+          <div class="msg-tempo">14:32</div>
+        </div>
+        <div style="align-self:flex-end">
+          <div class="msg msg-voce">👍</div>
+          <div class="msg-tempo">14:33</div>
+        </div>
+        <div>
+          <div class="msg msg-deles">"pai vc entendeu nada né 😂"</div>
+          <div class="msg-tempo">14:33</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema">
+  <div class="problema-grid">
+    <div class="problema-texto">
+      <div class="section-label">O problema</div>
+      <h2>Você tenta se aproximar.<br><span>Eles percebem.</span></h2>
+      <p>Não é culpa sua. A geração jovem criou uma linguagem própria tão rápido que nenhum adulto teve tempo de aprender.</p>
+      <p>Seja você pai, mãe, avô, avó, professor, tio ou líder — a distância é real e acontece em silêncio.</p>
+    </div>
+    <div class="problema-cards">
+      <div class="prob-card">
+        <div class="prob-icon">😶</div>
+        <div>
+          <h4>O silêncio constrangedor</h4>
+          <p>Você lê a mensagem, não entende nada e manda um emoji pra não parecer que não entendeu.</p>
+        </div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">😬</div>
+        <div>
+          <h4>A gíria que saiu errada</h4>
+          <p>Você tentou usar uma expressão deles e o resultado foi uma risada constrangedora.</p>
+        </div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">📱</div>
+        <div>
+          <h4>O mundo digital deles</h4>
+          <p>TikTok, Discord, memes, trends — tudo parece um idioma que você nunca estudou.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="solucao">
+  <div class="solucao-inner">
+    <div class="solucao-header">
+      <div class="section-label">A solução</div>
+      <h2>Apresentando o<br><span>Tô Entendendo Nada</span></h2>
+      <p>6 módulos que traduzem o mundo dos jovens pra qualquer adulto — de forma simples, divertida e sem julgamento.</p>
+    </div>
+    <div class="modulos">
+      <div class="modulo">
+        <div class="modulo-num">Módulo 01</div>
+        <h3>Bem-vindo ao Caos</h3>
+        <p>Entenda por que você não entende nada — e por que isso não é culpa sua.</p>
+      </div>
+      <div class="modulo">
+        <div class="modulo-num">Módulo 02</div>
+        <h3>O Mundo Digital Deles</h3>
+        <p>WhatsApp, redes sociais e os códigos que parecem idioma alienígena.</p>
+      </div>
+      <div class="modulo">
+        <div class="modulo-num">Módulo 03</div>
+        <h3>Sem Passar Vergonha</h3>
+        <p>Como reagir quando não entender nada — sem se trair.</p>
+      </div>
+      <div class="modulo">
+        <div class="modulo-num">Módulo 04</div>
+        <h3>Dicionário A-Z</h3>
+        <p>Todas as gírias organizadas. Consulta rápida quando precisar.</p>
+      </div>
+      <div class="modulo">
+        <div class="modulo-num">Módulo 05</div>
+        <h3>Banco por Categoria</h3>
+        <p>Atitude, relacionamentos, games, internet — separados por tema.</p>
+      </div>
+      <div class="modulo">
+        <div class="modulo-num">Módulo 06</div>
+        <h3>7 Bônus Exclusivos</h3>
+        <p>Materiais extras pra você dominar de vez o idioma jovem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="para-quem">
+  <div class="para-quem-header">
+    <div class="section-label">Para quem é</div>
+    <h2>Isso é pra você se...</h2>
+    <p>Você se identificar com pelo menos um desses cenários</p>
+  </div>
+  <div class="checks">
+    <div class="check-item">
+      <div class="check-dot">✓</div>
+      <p>Você já ficou olhando pra uma mensagem de um jovem sem entender <strong>absolutamente nada.</strong></p>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">✓</div>
+      <p>Você manda <strong>"👍"</strong> quando não sabe o que responder pra não passar vergonha.</p>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">✓</div>
+      <p>Você é <strong>professor, avô, avó, tio, líder</strong> ou qualquer adulto que quer se conectar com a geração jovem.</p>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">✓</div>
+      <p>Você quer se comunicar de verdade, <strong>sem forçar</strong> e sem parecer que está tentando ser jovem.</p>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">✓</div>
+      <p>Você já tentou usar uma gíria e o resultado foi <strong>constrangedor pra todo mundo.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus">
+  <div class="bonus-inner">
+    <div class="bonus-header">
+      <div class="section-label">Bônus</div>
+      <h2>7 extras incluídos</h2>
+      <p>Além dos 6 módulos, você leva tudo isso sem pagar nada a mais.</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <span class="bonus-emoji">🃏</span>
+        <h4>Cartão Top 50 Gírias</h4>
+        <p>As 50 mais usadas num cartão de consulta rápida.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">💬</span>
+        <h4>Guia de Conversa</h4>
+        <p>6 situações reais com script de como responder sem errar.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">🧠</span>
+        <h4>Quiz — Você Fala Jovem?</h4>
+        <p>Teste seus conhecimentos de forma divertida.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">🔍</span>
+        <h4>Decodificador de Mensagens</h4>
+        <p>Recebeu uma mensagem estranha? Consulte e entenda na hora.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">❤️</span>
+        <h4>Saúde Mental em Gírias</h4>
+        <p>Como identificar quando um jovem está pedindo ajuda indiretamente.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">🎵</span>
+        <h4>Música e Cultura</h4>
+        <p>As referências musicais e culturais que dominam o mundo deles.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-emoji">🎨</span>
+        <h4>Estética e Identidade</h4>
+        <p>Entenda os estilos, estéticas e o que cada um representa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS — ADICIONAR DEPOIS DO LANÇAMENTO BETA -->
+
+<!-- OFERTA -->
+<section class="oferta">
+  <div class="oferta-inner">
+    <div class="oferta-header">
+      <div class="section-label">Oferta</div>
+      <h2>Tudo isso por</h2>
+      <p>Pagamento único. Sem mensalidade. Acesso para sempre.</p>
+    </div>
+    <div class="oferta-box">
+      <div class="oferta-tag">Tô Entendendo Nada</div>
+      <div class="oferta-titulo">O guia completo para quem convive com jovens</div>
+      <div class="oferta-itens">
+        <div class="oferta-item"><div class="oferta-check">✓</div>6 módulos completos</div>
+        <div class="oferta-item"><div class="oferta-check">✓</div>Dicionário A-Z de gírias</div>
+        <div class="oferta-item"><div class="oferta-check">✓</div>Guia de Como Não Passar Vergonha</div>
+        <div class="oferta-item"><div class="oferta-check">✓</div>Decodificador de Mensagens</div>
+        <div class="oferta-item"><div class="oferta-check">✓</div>7 bônus incluídos</div>
+        <div class="oferta-item"><div class="oferta-check">✓</div>Acesso imediato após a compra</div>
+        <div class="oferta-item"><div class="oferta-check">✓</div>Garantia de 7 dias</div>
+      </div>
+      <div class="contador-wrapper">
+        <span class="contador-label">Oferta expira em:</span>
+        <div class="contador">
+          <div class="contador-bloco"><span class="contador-num" id="horas">00</span><span class="contador-unit">horas</span></div>
+          <div class="contador-bloco"><span class="contador-num" id="minutos">00</span><span class="contador-unit">min</span></div>
+          <div class="contador-bloco"><span class="contador-num" id="segundos">00</span><span class="contador-unit">seg</span></div>
+        </div>
+      </div>
+
+      <div class="oferta-preco-bloco">
+        <div class="oferta-de">De R$ 97</div>
+        <div class="oferta-preco">R$ 27</div>
+        <div class="oferta-info">pagamento único · acesso imediato · menos que um lanche</div>
+      </div>
+      <a href="https://pay.kiwify.com.br/6zQHJ8X" class="oferta-btn" onclick="fbq('track','InitiateCheckout',{value:27,currency:'BRL'})">Quero parar de fingir que entendi →</a>
+      <p class="oferta-seguro">🔒 Pagamento 100% seguro via Kiwify.<br>7 dias de garantia. Se não gostar, devolvemos tudo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="garantia-icon">🛡️</div>
+  <div class="section-label">Garantia</div>
+  <h2>7 dias de garantia total</h2>
+  <p>Se por qualquer motivo você não ficar satisfeito em até 7 dias, devolvemos 100% do seu dinheiro. Sem perguntas. Sem burocracia. O risco é todo nosso.</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-header">
+    <h2>Perguntas frequentes</h2>
+  </div>
+  <div class="faq-item">
+    <h4>Como vou receber o material?</h4>
+    <p>Assim que o pagamento for confirmado, você recebe o acesso por e-mail imediatamente. Tudo online, qualquer dispositivo.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Precisa saber de tecnologia?</h4>
+    <p>Não. O material foi feito para quem não é familiarizado com o mundo digital. Linguagem simples, sem jargões.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Funciona para jovens de qual idade?</h4>
+    <p>O foco são jovens entre 11 e 25 anos — a geração que cresceu com internet e criou uma linguagem própria que muda o tempo todo.</p>
+  </div>
+  <div class="faq-item">
+    <h4>E se eu não gostar?</h4>
+    <p>7 dias de garantia. Devolvemos 100% sem perguntas.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Por quanto tempo tenho acesso?</h4>
+    <p>Para sempre. Pague uma vez, acesse para sempre, incluindo atualizações futuras.</p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="glow-purple"></div>
+  <h2>Eles vão te mandar<br>outra mensagem hoje.<br><span>Dessa vez você entende.</span></h2>
+  <p>Pare de fingir. Pare de mandar "👍" no escuro. Aprenda a língua deles e use isso pra se aproximar de verdade.</p>
+  <a href="https://pay.kiwify.com.br/6zQHJ8X" class="btn-primary" onclick="fbq('track','InitiateCheckout',{value:27,currency:'BRL'})">Quero parar de fingir que entendi — R$ 27 →</a>
+  <p class="cta-final-garantia">🔒 Garantia de 7 dias · Acesso imediato · Pagamento seguro</p>
+</section>
+
+<footer>
+  © 2025 Tô Entendendo Nada · Todos os direitos reservados
+</footer>
+
+<script>
+  // Contador regressivo — 4 horas a partir da primeira visita
+  const KEY = 'ten_expira';
+  let expira = localStorage.getItem(KEY);
+  if (!expira) {
+    expira = Date.now() + 4 * 60 * 60 * 1000;
+    localStorage.setItem(KEY, expira);
+  }
+
+  function atualizar() {
+    const diff = Math.max(0, expira - Date.now());
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('horas').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutos').textContent = String(m).padStart(2,'0');
+    document.getElementById('segundos').textContent = String(s).padStart(2,'0');
+  }
+
+  atualizar();
+  setInterval(atualizar, 1000);
+</script>
+</body>
+</html>
